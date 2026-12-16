@@ -10,8 +10,13 @@ function DeleteRecipe({id,handleDelete}) {
             console.log(error);
         }
     }    
+    // return (
+    //     <button onClick={deleteData}>Supprimer </button>
+    // );
     return (
-        <button onClick={deleteData}>Supprimer </button>
+    <button className="btn btn-delete" onClick={deleteData}>
+        🗑 Delete
+    </button>
     );
 }
 

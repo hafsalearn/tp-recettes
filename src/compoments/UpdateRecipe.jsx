@@ -28,23 +28,73 @@ function UpdateRecipe() {
           console.log(error);
         }        
     }
-  return (
-    <>
-        <h1>update Recipe</h1>
-        <form onSubmit={handleClick}>
-            titre:
-            <input type="text" value={editRecipe.name} 
-                   onChange={(e)=>setEditRecipe((prev)=>({...prev,name:e.target.value}))}
-            /><br></br>
-            category:
-            <input type="text" value={editRecipe.cuisine} 
-                   onChange={(e)=>setEditRecipe((prev)=>({...prev,cuisine:e.target.value}))}
-            /><br></br>
-            <button type="submit">Save</button>
-        </form>        
+  // return (
+  //   <>
+  //       <h1>update Recipe</h1>
+  //       <form onSubmit={handleClick}>
+  //           titre:
+  //           <input type="text" value={editRecipe.name} 
+  //                  onChange={(e)=>setEditRecipe((prev)=>({...prev,name:e.target.value}))}
+  //           /><br></br>
+  //           category:
+  //           <input type="text" value={editRecipe.cuisine} 
+  //                  onChange={(e)=>setEditRecipe((prev)=>({...prev,cuisine:e.target.value}))}
+  //           /><br></br>
+  //           <button type="submit">Save</button>
+  //       </form>        
 
-    </>
-  );
+  //   </>
+  // );
+  
+return (
+  <div className="form-container">
+
+    <h2>✏️ Update Recipe</h2>
+
+    <p className="form-description">
+      Edit your recipe details below.
+    </p>
+
+    <form onSubmit={handleClick}>
+
+      <div className="form-group">
+        <label>Recipe Name</label>
+
+        <input
+          type="text"
+          value={editRecipe.name}
+          onChange={(e) =>
+            setEditRecipe(prev => ({
+              ...prev,
+              name: e.target.value
+            }))
+          }
+        />
+      </div>
+
+      <div className="form-group">
+        <label>Cuisine</label>
+
+        <input
+          type="text"
+          value={editRecipe.cuisine}
+          onChange={(e) =>
+            setEditRecipe(prev => ({
+              ...prev,
+              cuisine: e.target.value
+            }))
+          }
+        />
+      </div>
+
+      <button className="btn btn-primary form-submit" type="submit">
+        Save Changes
+      </button>
+
+    </form>
+  </div>
+);
+
 }
 
 export default UpdateRecipe;
